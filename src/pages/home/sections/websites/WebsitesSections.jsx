@@ -9,11 +9,11 @@ gsap.registerPlugin(ScrollTrigger);
 const websitesData = [
   {
     id: 1,
-    title: "Synchronicity Season 2",
+    title: "Hackfrost",
     description:
       "A collaborative high-performance hackathon website. I led the implementation of complex, motion-driven interactions—alongside UI/UX and front-end development—bringing the interface to life while ensuring performance, responsiveness, and a smooth user experience across heavy visual assets.",
     techStack: ["React", "Tailwind CSS", "GSAP", "Motion", "Lenis"],
-    videoSrc: "/videos/synchronicity-website.webm",
+    videoSrc: "/assets/aistudio/video1047652637_NuS7W5O4_a264152f.mp4",
     liveLink: "https://synchronicity.ju-acm.com/home",
     githubLink:
       "https://github.com/JU-ACM/Syncronicity-2026/pulse?period=monthly",
@@ -21,11 +21,11 @@ const websitesData = [
   },
   {
     id: 2,
-    title: "Events Page | Srijan 2026",
+    title: "SANKALP 2026",
     description:
       "A collaborative high-performance Hackathon site with seamless cart interactions and a dark-mode-first design. I was responsible for key parts of the UI/UX, front-end development, and motion interactions—focusing on performance, responsiveness, and smooth user experience across heavy visual assets.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Motion"],
-    videoSrc: "/videos/srijan-website.webm",
+    videoSrc: "/assets/aistudio/video1351856680_cb1f8850.mp4",
     liveLink: "https://srijanju.in/events",
     githubLink: "https://github.com/codeclubjusl/Srijan26/pulse?period=monthly",
     bgColor: "#080B11", // Slate 900 for a subtle shift

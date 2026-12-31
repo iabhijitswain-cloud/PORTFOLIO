@@ -13,20 +13,52 @@ export default function EngagementMetrics() {
 
   useEffect(() => {
     const fetchAndIncrementMetrics = async () => {
-      const docRef = doc(db, "metrics", "portfolio");
+      if (!db) {
+        const storedVisits = Number(localStorage.getItem("portfolio_visits") || "0");
+        const storedLikes = Number(localStorage.getItem("portfolio_likes") || "0");
+        const alreadyLiked = localStorage.getItem("portfolio_liked") === "true";
+        let nextVisits = storedVisits;
 
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        setVisits(docSnap.data().visits);
-        setLikes(docSnap.data().likes);
+        if (!sessionStorage.getItem("visited")) {
+          nextVisits = storedVisits + 1;
+          localStorage.setItem("portfolio_visits", String(nextVisits));
+          sessionStorage.setItem("visited", "true");
+        }
+
+        setVisits(nextVisits);
+        setLikes(storedLikes);
+        setHasLiked(alreadyLiked);
+        return;
       }
 
-      if (!sessionStorage.getItem("visited")) {
-        await updateDoc(docRef, {
-          visits: increment(1),
-        });
-        setVisits((prev) => prev + 1);
-        sessionStorage.setItem("visited", "true");
+      try {
+        const docRef = doc(db, "metrics", "portfolio");
+
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          setVisits(docSnap.data().visits);
+          setLikes(docSnap.data().likes);
+        }
+
+        if (!sessionStorage.getItem("visited")) {
+          await updateDoc(docRef, {
+            visits: increment(1),
+          });
+          setVisits((prev) => prev + 1);
+          sessionStorage.setItem("visited", "true");
+        }
+      } catch (err) {
+        console.warn("Unable to load metrics from Firestore — using local fallback.", err);
+        const storedVisits = Number(localStorage.getItem("portfolio_visits") || "0");
+        const storedLikes = Number(localStorage.getItem("portfolio_likes") || "0");
+        let nextVisits = storedVisits;
+        if (!sessionStorage.getItem("visited")) {
+          nextVisits = storedVisits + 1;
+          localStorage.setItem("portfolio_visits", String(nextVisits));
+          sessionStorage.setItem("visited", "true");
+        }
+        setVisits(nextVisits);
+        setLikes(storedLikes);
       }
     };
 
@@ -36,14 +68,32 @@ export default function EngagementMetrics() {
   const handleLike = async () => {
     if (hasLiked) return;
 
-    const docRef = doc(db, "metrics", "portfolio");
+    if (!db) {
+      const nextLikes = likes + 1;
+      localStorage.setItem("portfolio_likes", String(nextLikes));
+      localStorage.setItem("portfolio_liked", "true");
+      setLikes(nextLikes);
+      setHasLiked(true);
+      return;
+    }
 
-    await updateDoc(docRef, {
-      likes: increment(1),
-    });
+    try {
+      const docRef = doc(db, "metrics", "portfolio");
 
-    setLikes((prev) => prev + 1);
-    setHasLiked(true);
+      await updateDoc(docRef, {
+        likes: increment(1),
+      });
+
+      setLikes((prev) => prev + 1);
+      setHasLiked(true);
+    } catch (err) {
+      console.warn("Unable to update likes in Firestore — saving locally.", err);
+      const nextLikes = likes + 1;
+      localStorage.setItem("portfolio_likes", String(nextLikes));
+      localStorage.setItem("portfolio_liked", "true");
+      setLikes(nextLikes);
+      setHasLiked(true);
+    }
   };
 
   return (

@@ -195,7 +195,7 @@ const Hero = () => {
           {/* Main Text Image */}
           <img
             ref={DIPRAMbgRef}
-            src="/svg/DIPRAM-bg.svg"
+            src="/svg/Abhijit-bg.svg"
             className="w-full h-auto"
             alt="ABHIJIT"
           />

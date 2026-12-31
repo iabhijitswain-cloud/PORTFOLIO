@@ -79,8 +79,8 @@ const AppContent = () => {
       {/* <ScrollToTop lenis={lenis} /> */}
       <MusicToggle />
       <ScrollBar />
-      <Navbar lenis={lenis} />
-      <GoToTop lenis={lenis} />
+      <Navbar />
+      <GoToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

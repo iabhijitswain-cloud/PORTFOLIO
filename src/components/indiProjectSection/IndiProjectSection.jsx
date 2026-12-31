@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import WavyGradient from "../WavyGradient";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, MotionPathPlugin);
 
@@ -110,8 +111,19 @@ const IndiProjectSection = ({ text }) => {
   return (
     <div
       ref={containerRef}
-      className="relative bg-[#D01C1C] lg:h-screen md:h-[50vh] h-[30vh] w-full flex items-center justify-center"
+      className="relative bg-[#05050A] lg:h-screen md:h-[50vh] h-[30vh] w-full flex items-center justify-center"
     >
+      <div className="absolute inset-0 z-0 h-full w-full overflow-hidden">
+        <WavyGradient
+          direction={0}
+          color1="#0B0F19"
+          color2="#1E1B4B"
+          color3="#05050A"
+          waveHeight={0.6}
+          waveAmplitude={0.5}
+          brightness={0.8}
+        />
+      </div>
       <svg
         viewBox="0 0 710 447"
         fill="none"
@@ -149,7 +161,7 @@ const IndiProjectSection = ({ text }) => {
         </g>
       </svg>
 
-      <div className="h-[11.5vw] flex flex-col items-center justify-start gap-0 overflow-hidden">
+      <div className="relative z-10 h-[11.5vw] flex flex-col items-center justify-start gap-0 overflow-hidden">
         <h1
           ref={text1Ref}
           className="font-bebas uppercase text-[15vw] leading-[10vw] pt-[1.5vw] font-medium text-white"

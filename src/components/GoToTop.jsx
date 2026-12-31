@@ -3,10 +3,12 @@ import { ArrowUp } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLenis } from "lenis/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const GoToTop = ({ lenis }) => {
+const GoToTop = () => {
+  const lenis = useLenis();
   const btnRef = useRef(null);
   const timeOutRef = useRef(null);
   const isHovering = useRef(false);
@@ -21,10 +23,14 @@ const GoToTop = ({ lenis }) => {
     const distance = Math.abs(targetTop - currentScroll);
     const duration = Math.min(Math.max(distance / 1200, 1.2), 1.8);
 
-    lenis.scrollTo(0, {
-      duration,
-      ease: "power4.in",
-    });
+    if (lenis) {
+      lenis.scrollTo(0, {
+        duration,
+        ease: "power4.in",
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   // --- Visibility Logic ---
