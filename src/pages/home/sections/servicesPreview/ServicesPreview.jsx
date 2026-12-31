@@ -14,12 +14,12 @@ const ServicesPreview = () => {
     },
     {
       link: "/services",
-      text: "Brand & Visual Systems",
+      text: "Visual Design & Creative Exploration",
       image: "/img/services/image3.webp",
     },
     {
       link: "/services",
-      text: "Marketing & Growth Creatives",
+      text: "Digital Marketing & Product Creatives",
       image: "/img/services/image4.webp",
     },
     {

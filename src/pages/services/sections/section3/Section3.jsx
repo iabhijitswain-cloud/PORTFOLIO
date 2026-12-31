@@ -1,11 +1,11 @@
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useInView } from "motion/react";
+import { motion, useInView, useScroll, useTransform } from "motion/react";
 
 /* ---------------- Reusable Scroll Animation Hook ---------------- */
 
 const useScrollAnimation = () => {
   const ref = useRef(null);
-  const inView = useInView(ref, { amount: 0.3, once: false });
+  const inView = useInView(ref, { amount: 0.15, once: false });
 
   const lastScrollY = useRef(0);
   const [direction, setDirection] = useState(1);
@@ -47,99 +47,231 @@ const useScrollAnimation = () => {
   return { ref, inView, container, item, direction };
 };
 
-// We move the single item logic here so each one gets its own animation trigger
-const ServiceItem = ({ service }) => {
-  const anim = useScrollAnimation();
+// Shared text content rendered either above a sticky service image or standalone
+const ServiceTextContent = ({ service, item, direction, indexLabel }) => (
+  <div className="flex flex-col items-center gap-5 lg:gap-7 w-full">
+    {indexLabel && (
+      <motion.span
+        variants={item}
+        custom={direction}
+        className="font-euclid text-xs md:text-sm tracking-[0.25em] uppercase text-violet-300/90"
+      >
+        {indexLabel}
+      </motion.span>
+    )}
+
+    <motion.h2
+      variants={item}
+      custom={direction}
+      // Font: text-4xl (mobile) -> text-6xl (tablet) -> text-7xl (desktop)
+      className="font-bebas text-4xl md:text-6xl lg:text-7xl text-white text-center leading-none"
+    >
+      {service.heading}
+    </motion.h2>
+
+    {service.subHeading && (
+      <motion.h3
+        variants={item}
+        custom={direction}
+        className="font-euclid font-medium text-violet-400 text-xl md:text-2xl lg:text-3xl text-center"
+      >
+        {service.subHeading}
+      </motion.h3>
+    )}
+
+    {service.text1 && (
+      <motion.p
+        variants={item}
+        custom={direction}
+        // Font: text-base (mobile) -> text-xl (tablet) -> text-2xl (desktop)
+        className="font-euclid text-white/95 text-base md:text-xl lg:text-2xl text-center max-w-4xl leading-relaxed"
+      >
+        {service.text1}
+      </motion.p>
+    )}
+
+    {service.paragraphs &&
+      service.paragraphs.map((paragraph, i) => (
+        <motion.p
+          key={`p-${i}`}
+          variants={item}
+          custom={direction}
+          className="font-euclid text-white/95 text-lg md:text-xl lg:text-2xl text-center max-w-4xl leading-relaxed"
+        >
+          {paragraph}
+        </motion.p>
+      ))}
+
+    {service.subHeading1 && (
+      <motion.h3
+        variants={item}
+        custom={direction}
+        // Font: text-2xl (mobile) -> text-3xl/4xl (desktop)
+        className="font-euclid font-medium text-white text-xl md:text-3xl lg:text-4xl mt-2 lg:mt-4 text-center"
+      >
+        {service.subHeading1}
+      </motion.h3>
+    )}
+
+    {service.textList && service.textList.length > 0 && (
+      <div className="flex flex-col items-center gap-2 text-center">
+        {service.textList.map((elem, i) => (
+          <motion.p
+            key={i}
+            variants={item}
+            custom={direction}
+            className="font-euclid text-white/90 text-sm md:text-lg lg:text-xl"
+          >
+            • {elem}
+          </motion.p>
+        ))}
+      </div>
+    )}
+
+    {service.subHeading2 && (
+      <motion.h3
+        variants={item}
+        custom={direction}
+        className="font-euclid font-medium text-white text-xl md:text-3xl lg:text-4xl mt-2 lg:mt-4 text-center"
+      >
+        {service.subHeading2}
+      </motion.h3>
+    )}
+
+    {service.text2 && (
+      <motion.p
+        variants={item}
+        custom={direction}
+        className="font-euclid text-white/95 text-base md:text-xl lg:text-2xl text-center max-w-4xl leading-relaxed"
+      >
+        {service.text2}
+      </motion.p>
+    )}
+  </div>
+);
+
+// Single service item: sticky picture pinned behind while its writings scroll above it
+const ServiceItem = ({ service, index, totalWithImages }) => {
+  const { ref: animRef, inView, container, item, direction } = useScrollAnimation();
+  const sectionRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const imageScale = useTransform(
+    scrollYProgress,
+    [0, 0.25, 0.75, 1],
+    [0.93, 1, 1, 0.94]
+  );
+  const imageOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.18, 0.82, 1],
+    [0.25, 1, 1, 0.3]
+  );
+  const scrimOpacity = useTransform(
+    scrollYProgress,
+    [0.18, 0.36, 0.66, 0.85],
+    [0.16, 0.46, 0.46, 0.2]
+  );
+
+  if (!service.image) {
+    return (
+      <section className="relative z-10 w-full bg-[#05050A] pt-16 lg:pt-28 pb-32 lg:pb-48">
+        <motion.div
+          ref={animRef}
+          variants={container}
+          initial="hidden"
+          animate={inView ? "show" : "hidden"}
+          className="flex flex-col items-center gap-10 lg:gap-16 px-5 lg:px-0"
+        >
+          <ServiceTextContent service={service} item={item} direction={direction} />
+          <motion.div
+            variants={item}
+            custom={direction}
+            className="w-[90%] lg:w-[70%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mt-4 lg:mt-6"
+          />
+        </motion.div>
+      </section>
+    );
+  }
+
+  const indexLabel = `${String(index + 1).padStart(2, "0")} / ${String(
+    totalWithImages
+  ).padStart(2, "0")}`;
 
   return (
-    <motion.div
-      ref={anim.ref}
-      variants={anim.container}
-      initial="hidden"
-      animate={anim.inView ? "show" : "hidden"}
-      // Gap: gap-12 (mobile) -> gap-25 (desktop)
-      className="flex flex-col items-center gap-12 lg:gap-25 px-5 lg:px-0"
-    >
-      <div className="flex flex-col items-center gap-6 lg:gap-8 w-full">
-        <motion.h2
-          variants={anim.item}
-          custom={anim.direction}
-          // Font: text-4xl (mobile) -> text-6xl (tablet) -> text-7xl (desktop)
-          className="font-bebas text-4xl md:text-6xl lg:text-7xl text-white text-center leading-none"
+    <section ref={sectionRef} className="relative w-full">
+      {/* Sticky background image pinned while the service text scrolls over it */}
+      <div className="sticky top-0 z-0 h-screen w-full flex items-center justify-center px-4 md:px-10 lg:px-16 pointer-events-none">
+        <motion.div
+          style={{ scale: imageScale, opacity: imageOpacity }}
+          className="relative w-full max-w-6xl h-[60vh] md:h-[72vh] lg:h-[80vh] rounded-3xl overflow-hidden border border-white/12 bg-[#080812] shadow-[0_30px_100px_rgba(0,0,0,0.8)]"
         >
-          {service.heading}
-        </motion.h2>
+          {/* Ambient blurred backdrop so varying aspect ratios fill the frame gracefully */}
+          <img
+            src={service.image}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35"
+          />
 
-        <motion.p
-          variants={anim.item}
-          custom={anim.direction}
-          // Font: text-lg (mobile) -> text-xl (tablet) -> text-2xl (desktop)
-          className="font-euclid text-white text-lg md:text-xl lg:text-2xl text-center max-w-4xl"
-        >
-          {service.text1}
-        </motion.p>
+          {/* Main uncropped service showcase image */}
+          <img
+            src={service.image}
+            alt={service.imageAlt || service.heading}
+            className="relative z-10 w-full h-full object-contain p-2 md:p-4"
+          />
 
-        <motion.h2
-          variants={anim.item}
-          custom={anim.direction}
-          // Font: text-2xl (mobile) -> text-4xl (desktop)
-          // Margin: mt-3 (mobile) -> mt-5 (desktop)
-          className="font-euclid font-medium text-white text-2xl md:text-3xl lg:text-4xl mt-3 lg:mt-5 text-center"
-        >
-          {service.subHeading1}
-        </motion.h2>
+          {/* Subtle scroll-reactive scrim for legibility as text glides over */}
+          <motion.div
+            style={{ opacity: scrimOpacity }}
+            className="absolute inset-0 z-20 bg-[#05050A]"
+          />
 
-        <div className="flex flex-col items-center gap-2 text-center">
-          {service.textList.map((elem, i) => (
-            <motion.p
-              key={i}
-              variants={anim.item}
-              custom={anim.direction}
-              // Font: text-base (mobile) -> text-xl (desktop)
-              className="font-euclid text-white text-base md:text-lg lg:text-xl opacity-80"
-            >
-              • {elem}
-            </motion.p>
-          ))}
-        </div>
-
-        <motion.h2
-          variants={anim.item}
-          custom={anim.direction}
-          // Font: text-2xl (mobile) -> text-4xl (desktop)
-          className="font-euclid font-medium text-white text-2xl md:text-3xl lg:text-4xl mt-3 lg:mt-5 text-center"
-        >
-          {service.subHeading2}
-        </motion.h2>
-
-        <motion.p
-          variants={anim.item}
-          custom={anim.direction}
-          // Font: text-lg (mobile) -> text-2xl (desktop)
-          className="font-euclid text-white text-lg md:text-xl lg:text-2xl text-center max-w-4xl"
-        >
-          {service.text2}
-        </motion.p>
+          {/* Soft vignette */}
+          <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#05050A]/65 via-transparent to-[#05050A]/35" />
+        </motion.div>
       </div>
 
-      <motion.div
-        variants={anim.item}
-        custom={anim.direction}
-        // Width: 90% (mobile) -> 70% (desktop)
-        className="w-[90%] lg:w-[70%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mt-8 lg:mt-10"
-      />
-    </motion.div>
+      {/* Foreground text layer that scrolls directly above the sticky picture */}
+      <div className="relative z-10 flex flex-col items-center -mt-[35vh] md:-mt-[42vh] pb-[22vh] md:pb-[26vh] px-4 md:px-8">
+        <motion.div
+          ref={animRef}
+          variants={container}
+          initial="hidden"
+          animate={inView ? "show" : "hidden"}
+          className="w-full max-w-4xl rounded-3xl bg-[#05050A]/72 backdrop-blur-md border border-white/12 px-6 py-10 md:px-12 md:py-14 shadow-[0_24px_80px_rgba(0,0,0,0.72)]"
+        >
+          <ServiceTextContent
+            service={service}
+            item={item}
+            direction={direction}
+            indexLabel={indexLabel}
+          />
+        </motion.div>
+
+        <div className="w-[90%] lg:w-[70%] h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mt-14 lg:mt-20" />
+      </div>
+    </section>
   );
 };
 
 /* ---------------- Para (Animated) ---------------- */
 
 const Para = ({ servicesText }) => {
+  const totalWithImages = servicesText.filter((s) => Boolean(s.image)).length;
+
   return (
-    // Gap: gap-20 (mobile) -> gap-40 (desktop)
-    <div className="flex flex-col gap-20 lg:gap-40">
+    <div className="flex flex-col gap-8 lg:gap-14 w-full">
       {servicesText.map((service, index) => (
-        <ServiceItem key={index} service={service} />
+        <ServiceItem
+          key={service.heading}
+          service={service}
+          index={index}
+          totalWithImages={totalWithImages}
+        />
       ))}
     </div>
   );
@@ -152,69 +284,101 @@ const Section3 = () => {
   const servicesText = [
     {
       heading: "Product Interface Design",
+      image: "/assets/aistudio/image_a6d146a0.png",
+      imageAlt: "StudyOS web application UI/UX case study interface showcase",
       text1:
-        "Designing user interfaces for web and application-based products with a focus on usability, clarity, and consistency. I work from product requirements and user needs to create interfaces that are intuitive, scalable, and ready for real-world use. This includes structuring screens, defining interaction patterns, and ensuring visual consistency across the product experience.",
+        "I create and refine web interfaces for digital products, focusing on clear layouts, intuitive navigation, and practical user experiences. Through project-based development, I explore how interface design and product functionality work together to make applications easier to understand and use.",
       subHeading1: "What this includes",
       textList: [
-        "Web and application UI/UX design",
-        "User flows and interaction patterns",
-        "Interface systems and reusable components",
-        "Design aligned with product logic and user behavior",
+        "Web interface design and layout structuring",
+        "User-friendly navigation and interaction flows",
+        "UI refinement and visual consistency",
+        "Interface development aligned with product functionality",
       ],
       subHeading2: "Outcome",
       text2:
-        "Interfaces that are clear, usable, and easy for teams to maintain as the product grows.",
+        "Clear, functional, and visually consistent interfaces that help users navigate digital products with ease.",
     },
     {
-      heading: "Brand & Visual Systems",
+      heading: "Visual Design & Creative Exploration",
+      image: "/assets/aistudio/image_88f74822.png",
+      imageAlt: "Brand identity grid showing typography, logos, and color systems",
       text1:
-        "Building structured brand identity systems that remain consistent across digital and physical touchpoints. Rather than designing isolated brand elements, I focus on creating visual systems that define how a brand looks, feels, and communicates across platforms–ensuring long-term consistency and clarity.",
+        "I explore visual styles, layouts, typography, and color combinations to create engaging digital experiences. My approach combines design experimentation, AI-assisted workflows, and iterative refinement to develop clean and consistent visual presentations.",
       subHeading1: "What this includes",
       textList: [
-        "Brand identity foundations",
-        "Logo usage, typography, and color consistency",
-        "Scalable brand guidelines",
+        "Layout and visual composition",
+        "Typography and color exploration",
+        "Website styling and visual refinement",
+        "Creative experimentation with AI-assisted tools",
       ],
       subHeading2: "Outcome",
       text2:
-        "A cohesive brand system that teams can apply confidently across products, marketing, and communication.",
+        "Visually engaging digital experiences with a clear structure, consistent styling, and a thoughtful presentation.",
     },
     {
-      heading: "Marketing & Growth Creatives",
+      heading: "Digital Marketing & Product Creatives",
+      image: "/assets/aistudio/image_43c13195.png",
+      imageAlt: "Luxury bag social media promotional creative and Instagram mockup",
       text1:
-        "Designing visual communication assets that support visibility, recall, and marketing objectives. This service focuses on translating brand systems into effective marketing and campaign creatives–across digital, print, and outdoor formats–while maintaining consistency and visual clarity.",
+        "I create digital visual content and product presentations that help websites and online stores communicate their offerings clearly. My focus is on combining attractive visuals, straightforward messaging, and consistent presentation to support digital engagement.",
       subHeading1: "What this includes",
       textList: [
-        "Campaign and launch visuals",
-        "Digital marketing assets",
-        "Print and outdoor creatives",
-        "Brand-aligned visual communication",
+        "Social media promotional creatives",
+        "Product presentation and visual content",
+        "Website banners and promotional layouts",
+        "AI-assisted creative exploration and refinement",
       ],
       subHeading2: "Outcome",
       text2:
-        "Marketing assets that communicate clearly, attract attention, and remain consistent with the brand identity.",
+        "Engaging digital content that presents products clearly and supports online brand visibility.",
     },
     {
-      heading: "End-to-End Design Support",
+      heading: "Portfolio & Personal Website Development",
+      image: "/assets/aistudio/image_64f0707a.png",
+      imageAlt: "Dark-mode personal developer portfolio website design showcase",
       text1:
-        "Ongoing design support for fast-moving teams operating in evolving environments. This service is designed for startups that need a reliable designer who can adapt to changing requirements, collaborate across teams, and deliver consistently without excessive overhead.",
+        "I build and refine personal and project-based websites that showcase ideas, skills, and digital work. My focus is on creating structured, responsive web experiences with clear navigation, engaging visuals, and practical functionality through hands-on and AI-assisted development.",
       subHeading1: "What this includes",
       textList: [
-        "Cross-functional collaboration",
-        "Iterative design improvements",
-        "Structured workflows with controlled revisions",
-        "Rapid execution aligned with business priorities",
+        "Personal portfolio website development",
+        "Website layout and content structuring",
+        "UI refinement and responsive design exploration",
+        "AI-assisted development and feature improvement",
       ],
       subHeading2: "Outcome",
       text2:
-        "Dependable design support that evolves alongside the product and the business.",
+        "A professional online presence that presents projects, skills, and ideas through a clear and engaging digital experience.",
+    },
+    {
+      heading: "Website & UI Iteration Support",
+      image: "/assets/aistudio/image_29791067.png",
+      imageAlt: "DevFlow responsive laptop and mobile dashboard interface showcase",
+      text1:
+        "I improve existing web interfaces and digital experiences through iterative design and development. My approach focuses on refining layouts, enhancing usability, resolving interface issues, and adapting features to evolving project requirements.",
+      subHeading1: "What this includes",
+      textList: [
+        "Website layout and interface refinement",
+        "Iterative feature improvements",
+        "UI consistency and usability enhancements",
+        "AI-assisted development and debugging",
+      ],
+      subHeading2: "Outcome",
+      text2:
+        "Improved digital experiences with clearer interfaces, refined functionality, and a more consistent user experience.",
+    },
+    {
+      heading: "Portfolio Introduction",
+      subHeading: "AI-Assisted Web Developer | Product UI/UX Enthusiast",
+      paragraphs: [
+        "I build and refine interactive web applications and digital experiences using modern web technologies and AI-assisted development workflows. My work combines frontend development, interface design, and practical problem-solving to turn ideas into functional digital products.",
+        "Through hands-on projects, I continue developing my skills in web development, application functionality, UI refinement, and AI-powered workflows while focusing on creating clear, engaging, and user-friendly experiences.",
+      ],
     },
   ];
 
   return (
-    // Padding top: pt-20 (mobile) -> pt-40 (desktop)
-    // Gap: gap-12 (mobile) -> gap-25 (desktop)
-    <div className="w-full pt-20 lg:pt-40 flex flex-col gap-12 lg:gap-25">
+    <div className="w-full pt-12 lg:pt-20 flex flex-col">
       <Para servicesText={servicesText} />
     </div>
   );
