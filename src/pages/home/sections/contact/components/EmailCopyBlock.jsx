@@ -3,7 +3,7 @@ import MailIcon from "../../../../../components/iconComponents/MailIcon"; // Adj
 
 const EmailCopyBlock = () => {
   const [emailCopied, setEmailCopied] = useState(false);
-  const email = "abhijit@gmail.com";
+  const email = "iabhijit2006@gmail.com";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email);

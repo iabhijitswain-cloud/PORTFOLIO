@@ -368,6 +368,24 @@ const Section3 = () => {
         "Improved digital experiences with clearer interfaces, refined functionality, and a more consistent user experience.",
     },
     {
+      heading: "End-to-End Design Support",
+      image: "/assets/aistudio/image_735676a3.png",
+      imageAlt:
+        "Team collaborating around UI wireframes and sticky notes on a whiteboard",
+      text1:
+        "I improve existing web interfaces and digital experiences through iterative design and development. My approach focuses on refining layouts, enhancing usability, resolving interface issues, and adapting features to evolving project requirements.",
+      subHeading1: "What this includes",
+      textList: [
+        "Website layout and interface refinement",
+        "Iterative feature improvements",
+        "UI consistency and usability enhancements",
+        "AI-assisted development and debugging",
+      ],
+      subHeading2: "Outcome",
+      text2:
+        "Improved digital experiences with clearer interfaces, refined functionality, and a more consistent user experience.",
+    },
+    {
       heading: "Portfolio Introduction",
       subHeading: "AI-Assisted Web Developer | Product UI/UX Enthusiast",
       paragraphs: [

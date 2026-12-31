@@ -10,27 +10,32 @@ const ServicesPreview = () => {
     {
       link: "/services",
       text: "Product Interface Design",
-      image: "/img/services/image2.webp",
+      image: "/assets/aistudio/image_a6d146a0.png",
     },
     {
       link: "/services",
       text: "Visual Design & Creative Exploration",
-      image: "/img/services/image3.webp",
+      image: "/assets/aistudio/image_88f74822.png",
     },
     {
       link: "/services",
       text: "Digital Marketing & Product Creatives",
-      image: "/img/services/image4.webp",
+      image: "/assets/aistudio/image_43c13195.png",
     },
     {
       link: "/services",
-      text: "Portfolio & Personal Website",
-      image: "/img/services/image4.webp",
+      text: "Portfolio & Personal Website Development",
+      image: "/assets/aistudio/image_64f0707a.png",
     },
     {
       link: "/services",
-      text: "Interactive Web Experiences",
-      image: "/img/services/image1.webp",
+      text: "Website & UI Iteration Support",
+      image: "/assets/aistudio/image_29791067.png",
+    },
+    {
+      link: "/services",
+      text: "End-to-End Design Support",
+      image: "/assets/aistudio/image_735676a3.png",
     },
   ];
   return (
@@ -53,7 +58,7 @@ const ServicesPreview = () => {
           marqueeTextColor="#ffffff"
           borderColor="rgba(255, 255, 255, 0.08)"
           fontClass="font-euclid"
-          textSize="text-xl md:text-2xl lg:text-3xl"
+          textSize="text-lg md:text-2xl lg:text-3xl px-4 leading-tight"
         />
       </div>
       <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center justify-center w-full sm:w-auto px-6">

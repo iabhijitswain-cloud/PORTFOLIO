@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import LocationPinIcon from "../../../../components/iconComponents/LocationPinIcon";
 import LinkedInIcon from "../../../../components/iconComponents/LinkedInIcon";
-import BehanceIcon from "../../../../components/iconComponents/BehanceIcon";
+import GitHubIcon from "../../../../components/iconComponents/GitHubIcon";
+import ResumeIcon from "../../../../components/iconComponents/ResumeIcon";
 import SuccessModal from "../../../../components/SuccessModal";
 
 // Import the new separate components
@@ -120,7 +121,7 @@ const Contact = () => {
             <div className="flex flex-col gap-1 w-full sm:w-45">
               <h4 className="font-euclid font-medium text-xl text-white/95">Located at</h4>
               <p className="font-euclid text-white/70">
-                Based out of Kolkata, West Bengal, India
+                Kolkata, West Bengal
               </p>
             </div>
           </div>
@@ -133,29 +134,49 @@ const Contact = () => {
 
           {/* LinkedIn */}
           <a
-            href="https://www.linkedin.com/in/abhijit/"
-            target="blank"
+            href="https://www.linkedin.com/in/abhijit-swain-970b64383/"
+            target="_blank"
+            rel="noreferrer"
             className="flex gap-4 items-start w-full sm:w-70 group hover:text-violet-400 transition-colors"
           >
             <LinkedInIcon width={40} height={40} color="white" />
             <div className="flex flex-col gap-1 w-full sm:w-45">
-              <h4 className="font-euclid font-medium text-xl text-white/95 group-hover:text-violet-400 transition-colors">Linkedin</h4>
-              <p className="font-euclid underline text-white/70 group-hover:text-violet-400 transition-colors">Abhijit</p>
+              <h4 className="font-euclid font-medium text-xl text-white/95 group-hover:text-violet-400 transition-colors">LinkedIn</h4>
+              <p className="font-euclid underline text-white/70 group-hover:text-violet-400 transition-colors">Abhijit Swain</p>
             </div>
           </a>
 
-          {/* Behance */}
+          {/* GitHub */}
           <a
-            href="https://www.behance.net/abhijit"
-            target="blank"
+            href="https://github.com/iabhijitswain-cloud"
+            target="_blank"
+            rel="noreferrer"
             className="flex gap-4 items-start w-full sm:w-70 group hover:text-violet-400 transition-colors"
           >
-            <BehanceIcon width={40} height={40} color="white" />
+            <GitHubIcon size={40} color="white" />
             <div className="flex flex-col gap-1 w-full sm:w-45">
               <h4 className="font-euclid font-medium text-xl text-white/95 group-hover:text-violet-400 transition-colors">
-                Behance profile
+                GitHub
               </h4>
-              <p className="font-euclid underline text-white/70 group-hover:text-violet-400 transition-colors">Abhijit</p>
+              <p className="font-euclid underline text-white/70 group-hover:text-violet-400 transition-colors">iabhijitswain-cloud</p>
+            </div>
+          </a>
+
+          {/* Resume */}
+          <a
+            href="/assets/aistudio/Abhijit_Swain_Resume__1__a451b045.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="flex gap-4 items-start w-full sm:w-70 group hover:text-violet-400 transition-colors"
+          >
+            <div className="w-10 h-10 flex items-center justify-center shrink-0">
+              <ResumeIcon size={38} color="white" />
+            </div>
+            <div className="flex flex-col gap-1 w-full sm:w-45">
+              <h4 className="font-euclid font-medium text-xl text-white/95 group-hover:text-violet-400 transition-colors">
+                Resume / CV
+              </h4>
+              <p className="font-euclid underline text-white/70 group-hover:text-violet-400 transition-colors">View PDF</p>
             </div>
           </a>
         </div>

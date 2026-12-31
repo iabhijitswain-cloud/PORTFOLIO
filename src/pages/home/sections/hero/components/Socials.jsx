@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import gsap from "gsap";
 
 import LinkedInIcon from "../../../../../components/iconComponents/LinkedInIcon";
-import BehanceIcon from "../../../../../components/iconComponents/BehanceIcon";
 import GitHubIcon from "../../../../../components/iconComponents/GitHubIcon";
 import ResumeIcon from "../../../../../components/iconComponents/ResumeIcon";
 
@@ -12,22 +11,17 @@ const Socials = () => {
     {
       name: "GitHub",
       Component: GitHubIcon,
-      url: "https://github.com/abhijit",
+      url: "https://github.com/iabhijitswain-cloud",
     },
     {
       name: "LinkedIn",
       Component: LinkedInIcon,
-      url: "https://www.linkedin.com/in/abhijit/",
-    },
-    {
-      name: "Behance",
-      Component: BehanceIcon,
-      url: "https://www.behance.net/abhijit",
+      url: "https://www.linkedin.com/in/abhijit-swain-970b64383/",
     },
     {
       name: "Resume",
       Component: ResumeIcon, // Lucide icons are just components — same pattern
-      url: "/pdf/resume.pdf",
+      url: "/assets/aistudio/Abhijit_Swain_Resume__1__a451b045.pdf",
     },
   ];
 

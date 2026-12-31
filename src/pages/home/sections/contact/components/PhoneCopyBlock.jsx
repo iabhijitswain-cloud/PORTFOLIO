@@ -3,8 +3,8 @@ import CallFooterIcon from "../../../../../components/iconComponents/CallFooterI
 
 const PhoneCopyBlock = () => {
   const [phoneCopied, setPhoneCopied] = useState(false);
-  const phoneNumber = "+91 923 269 6735";
-  const cleanNumber = "+919232696735"; // For clipboard
+  const phoneNumber = "+91 91238 81669";
+  const cleanNumber = "+919123881669"; // For clipboard
 
   const handleCopyPhone = () => {
     navigator.clipboard.writeText(cleanNumber);

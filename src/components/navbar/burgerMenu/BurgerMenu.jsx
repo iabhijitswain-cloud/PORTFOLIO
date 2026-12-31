@@ -8,9 +8,8 @@ import Logo from "../../iconComponents/Logo";
 import Call from "../../iconComponents/Call";
 import ProjectsButton from "../../ProjectsButton";
 import ContactButton from "../../ContactButton";
-import BehanceIcon from "../../iconComponents/BehanceIcon";
 import LinkedInIcon from "../../iconComponents/LinkedInIcon";
-import GitHubIcon from "../../iconComponents/GitHubIcon"; // ← added
+import GitHubIcon from "../../iconComponents/GitHubIcon";
 import { useLocation } from "react-router-dom";
 
 const BurgerMenu = () => {
@@ -176,23 +175,15 @@ const BurgerMenu = () => {
                 <div className="flex items-center justify-center gap-6">
                   <div className="overflow-hidden">
                     <motion.div variants={mobileLinkVars}>
-                      <a href="https://www.behance.net/abhijit" target="_blank" rel="noreferrer" onClick={closeMenu}>
-                        <BehanceIcon width={40} height={40} color="white" />
-                      </a>
-                    </motion.div>
-                  </div>
-                  <div className="overflow-hidden">
-                    <motion.div variants={mobileLinkVars}>
-                      <a href="https://www.linkedin.com/in/abhijit" target="_blank" rel="noreferrer" onClick={closeMenu}>
+                      <a href="https://www.linkedin.com/in/abhijit-swain-970b64383/" target="_blank" rel="noreferrer" onClick={closeMenu}>
                         <LinkedInIcon width={40} height={40} color="white" />
                       </a>
                     </motion.div>
                   </div>
-                  {/* ← GitHub icon added */}
                   <div className="overflow-hidden">
                     <motion.div variants={mobileLinkVars}>
-                      <a href="https://github.com/abhijit" target="_blank" rel="noreferrer" onClick={closeMenu}>
-                        <GitHubIcon width={40} height={40} color="white" />
+                      <a href="https://github.com/iabhijitswain-cloud" target="_blank" rel="noreferrer" onClick={closeMenu}>
+                        <GitHubIcon size={40} color="white" />
                       </a>
                     </motion.div>
                   </div>
@@ -207,7 +198,7 @@ const BurgerMenu = () => {
                       className="w-full flex justify-center"
                     >
                       <a
-                        href="/pdf/resume.pdf"
+                        href="/assets/aistudio/Abhijit_Swain_Resume__1__a451b045.pdf"
                         target="_blank"
                         rel="noreferrer"
                         onClick={closeMenu}

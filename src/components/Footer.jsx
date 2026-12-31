@@ -1,6 +1,6 @@
 import Logo from "./iconComponents/Logo";
 import LinkedInIcon from "./iconComponents/LinkedInIcon";
-import BehanceIcon from "./iconComponents/BehanceIcon";
+import GitHubIcon from "./iconComponents/GitHubIcon";
 import CallFooterIcon from "./iconComponents/CallFooterIcon";
 import MailIcon from "./iconComponents/MailIcon";
 import ProjectsButton from "./ProjectsButton";
@@ -63,7 +63,7 @@ const Footer = () => {
             <h4 className="font-bebas font-medium text-2xl text-white">Follow Me</h4>
             <div className="flex gap-3">
               <a
-                href="https://www.linkedin.com/in/abhijit"
+                href="https://www.linkedin.com/in/abhijit-swain-970b64383/"
                 target="_blank"
                 rel="noreferrer"
                 className="relative z-10 flex items-center justify-center w-8 h-8 hover:scale-110 transition-transform"
@@ -71,12 +71,12 @@ const Footer = () => {
                 <LinkedInIcon color="white" width="2rem" height="2rem" />
               </a>
               <a
-                href="https://www.behance.net/abhijit"
+                href="https://github.com/iabhijitswain-cloud"
                 target="_blank"
                 rel="noreferrer"
                 className="relative z-10 flex items-center justify-center w-8 h-8 hover:scale-110 transition-transform"
               >
-                <BehanceIcon color="white" width="2rem" height="2rem" />
+                <GitHubIcon color="white" size={32} />
               </a>
             </div>
           </div>
@@ -146,6 +146,23 @@ const Footer = () => {
                 />
                 <ContactButton className={navLinkStyles}>Contact</ContactButton>
               </div>
+
+              {/* LINK 6: Resume */}
+              <div className="flex gap-2 items-center group cursor-pointer">
+                <ArrowRight
+                  size={25}
+                  strokeWidth={2}
+                  className="text-white/80 group-hover:text-violet-400 group-hover:-rotate-45 transition-all duration-200"
+                />
+                <a
+                  href="/assets/aistudio/Abhijit_Swain_Resume__1__a451b045.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={navLinkStyles}
+                >
+                  Resume
+                </a>
+              </div>
             </div>
           </div>
 
@@ -155,7 +172,7 @@ const Footer = () => {
               Location
             </h3>
             <p className="font-euclid text-base text-white/70">
-              Based out of Kolkata, West Bengal, India
+              Kolkata, West Bengal
             </p>
           </div>
 
@@ -167,11 +184,11 @@ const Footer = () => {
             <div className="w-full flex flex-col gap-3">
               <div className="flex gap-3 items-center">
                 <CallFooterIcon color="white" />
-                <p className="text-white/70">+ 91 923 269 6735</p>
+                <p className="text-white/70">+91 91238 81669</p>
               </div>
               <div className="flex gap-3 items-center">
                 <MailIcon color="white" />
-                <p className="text-white/70">abhijit@gmail.com</p>
+                <p className="text-white/70">iabhijit2006@gmail.com</p>
               </div>
             </div>
           </div>
